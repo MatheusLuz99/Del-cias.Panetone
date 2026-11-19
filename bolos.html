@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Delícias da Nel – Pedidos</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fde8f0;--card:#fff;--ink:#4a2038;--mut:#8a6077;--pk:#e0457b;--line:#f3c3d6;--in:#fff8fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1220;--card:#3a1a2e;--ink:#fde8f0;--mut:#d3a3bb;--line:#6b3350;--in:#2a1220}}
+:root[data-theme="dark"]{--bg:#2a1220;--card:#3a1a2e;--ink:#fde8f0;--mut:#d3a3bb;--line:#6b3350;--in:#2a1220}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Quicksand',system-ui,sans-serif;font-weight:500}
+.app{max-width:480px;margin:0 auto;padding:14px}
+h1{font-family:'Pacifico',cursive;color:var(--pk);font-weight:400;font-size:26px;text-align:center;margin:8px 0 12px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border:2px solid var(--pk);background:transparent;color:var(--pk);border-radius:999px;font:700 15px 'Quicksand',sans-serif}
+.tabs button.on{background:var(--pk);color:#fff}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--in);color:var(--ink);font:500 16px 'Quicksand',sans-serif}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sw{display:grid;grid-template-columns:1fr 60px 90px 34px;gap:6px;margin-bottom:6px}
+.sw input{padding:9px 8px;font-size:15px}
+.sw button{border:0;background:transparent;color:var(--pk);font-size:20px}
+.btn{width:100%;padding:13px;border:0;border-radius:14px;background:var(--pk);color:#fff;font:700 16px 'Quicksand',sans-serif;margin-top:8px}
+.btn.alt{background:transparent;color:var(--pk);border:2px solid var(--pk)}
+.sum{display:flex;justify-content:space-between;padding:4px 0;font-weight:700}
+.sum.big{color:var(--pk);font-size:18px}
+.hid{display:none}
+.pv{text-align:center;color:var(--mut);font-size:13px;margin:14px 0 6px}
+.scroll{overflow-x:auto;padding-bottom:6px}
+/* Comanda (sempre clara, para a imagem) */
+#sheet{width:380px;margin:0 auto;padding:14px;background:repeating-linear-gradient(90deg,#f9b8d1 0 14px,#fcc9dc 14px 28px);font-family:'Quicksand',sans-serif;color:#4a1f38}
+#sheet .in{background:#fff8f4;border-radius:26px;border:2px dashed #f2a9c6;padding:16px 16px 14px}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.logo{width:120px;height:120px;border-radius:50%;background:#fff;border:4px solid #e87fa6;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}
+.logo b{font-size:38px;line-height:1}
+.logo span{font-family:'Pacifico',cursive;color:#d6336c;font-size:17px;line-height:1.1;text-align:center}
+.ban{flex:1;background:#fbd2e2;border:2px dashed #e87fa6;border-radius:10px;padding:10px 4px;text-align:center;font-size:28px;font-weight:700;color:#d6336c;letter-spacing:1px}
+.ln{display:flex;align-items:flex-end;gap:6px;margin:7px 0;font-size:15px}
+.ln b{white-space:nowrap}
+.ln i{flex:1;font-style:normal;border-bottom:1.5px solid #e87fa6;min-height:20px;padding:0 4px;font-weight:700;color:#b01e57;word-break:break-word}
+.sep{border-top:1.5px dashed #f2a9c6;margin:10px 0}
+.box{border:1.5px solid #f2a9c6;border-radius:12px;padding:8px;margin:10px 0;font-size:12px}
+.box h4{margin:0 0 6px;color:#d6336c;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{color:#d6336c;border-bottom:1.5px solid #f2a9c6;padding:3px;text-align:left}
+td{border-bottom:1px solid #f9d3e2;padding:3px;color:#b01e57;font-weight:700}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:14px;padding:2px 2px}
+.tot.k{color:#d6336c;font-size:16px}
+.cur{font-family:'Pacifico',cursive;color:#d6336c;text-align:center;font-size:14px;margin:8px 0}
+.pix{font-size:13px;line-height:1.5}
+.sm{font-size:11px;line-height:1.4}
+.sm em{font-style:normal;color:#d6336c;font-weight:700}
+.ob{font-family:'Pacifico',cursive;color:#d6336c;text-align:center;font-size:18px;margin-top:6px}
+/* modal */
+#md{position:fixed;inset:0;background:rgba(40,10,25,.8);z-index:50;display:none;overflow:auto;padding:16px;padding-top:calc(16px + env(safe-area-inset-top,0px))}
+#md.on{display:block}
+#md .w{max-width:420px;margin:0 auto;text-align:center;color:#fff}
+#md img{width:100%;border-radius:12px;display:block;margin:10px 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--pk);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;display:none;z-index:99}
+.hi{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.hi:last-child{border:0}
+.hi .d{background:var(--pk);color:#fff;border-radius:12px;padding:6px 8px;text-align:center;font-weight:700;font-size:13px;min-width:62px}
+.hi .t{flex:1;font-size:14px}.hi .t small{color:var(--mut);display:block}
+.hi button{border:1.5px solid var(--pk);background:transparent;color:var(--pk);border-radius:10px;padding:6px 9px;font:700 12px 'Quicksand',sans-serif}
+</style>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#e0457b"><link rel="apple-touch-icon" href="icon-180.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Delícias da Nel"></head>
+<body>
+<div class="app"><a href="./" style="color:var(--pk);font-weight:700;text-decoration:none;font-size:14px">← Início</a>
+<h1>🧁 Delícias da Nel</h1>
+<div class="tabs"><button id="t1" class="on">Novo pedido</button><button id="t2">Agenda</button></div>
+
+<section id="v1">
+<div class="card">
+<label>Cliente (só para sua agenda)</label><input id="cliente" placeholder="Nome do cliente">
+<label>Bolo</label><input id="bolo" placeholder="Ex.: Bolo 2kg">
+<label>Recheio</label><input id="recheio">
+<label>Topo</label><input id="topo">
+<div class="two"><div><label>Data</label><input id="data" type="date"></div><div><label>Horário</label><input id="hora" type="time"></div></div>
+<div class="two"><div><label>Entrega ou retirada</label><select id="tipo"><option>Entrega</option><option>Retirada no local</option></select></div><div><label>Valor do pedido (R$)</label><input id="valor" type="number" inputmode="decimal" step="0.01" min="0"></div></div>
+<label>Adicionar doces?</label><select id="doces"><option value="0">Não</option><option value="1">Sim</option></select>
+<div id="dbox" class="hid"><label>Doces</label><div id="rows"></div><button class="btn alt" id="addr" type="button">+ Adicionar doce</button></div>
+</div>
+<div class="card">
+<div class="sum"><span>Total dos doces</span><span id="sd">R$ 0,00</span></div>
+<div class="sum big"><span>Total do pedido</span><span id="st">R$ 0,00</span></div>
+<div class="sum"><span>Sinal (50%) via Pix</span><span id="ss">R$ 0,00</span></div>
+<div class="sum"><span>Restante na entrega/retirada</span><span id="sr">R$ 0,00</span></div>
+</div>
+<button class="btn" id="gen">📸 Gerar imagem para o cliente</button>
+<button class="btn alt" id="save">💾 Salvar na agenda</button>
+<button class="btn alt" id="copy">📋 Copiar texto para WhatsApp</button>
+<button class="btn alt" id="clr">Novo pedido em branco</button>
+<div class="pv">Prévia da comanda</div>
+<div class="scroll"><div id="sheet"></div></div>
+</section>
+
+<section id="v2" class="hid"><div class="card" id="hist"></div></section>
+</div>
+
+<div id="md"><div class="w"><div id="mt">Segure a imagem para salvar</div><img id="mi" alt="Comanda"><button class="btn" id="shr">Enviar / compartilhar</button><button class="btn alt" id="cls" style="color:#fff;border-color:#fff">Fechar</button></div></div>
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const brl=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fd=d=>d?d.split('-').reverse().join('/'):'';
+const K='nel_pedidos';
+const blank=()=>({cliente:'',bolo:'',recheio:'',topo:'',data:'',hora:'',tipo:'Entrega',valor:'',doces:'0',rows:[{t:'',q:'',v:''}]});
+let S=blank(),cur=null,blob=null;
+const F=['cliente','bolo','recheio','topo','data','hora','tipo','valor','doces'];
+
+function load(){try{return JSON.parse(localStorage.getItem(K)||'[]')}catch(e){return[]}}
+function store(a){try{localStorage.setItem(K,JSON.stringify(a));return true}catch(e){return false}}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2200)}
+
+function calc(){
+  const dt=S.doces==='1'?S.rows.reduce((a,r)=>a+(+r.v||0),0):0;
+  const total=(+S.valor||0)+dt;
+  return{dt,total,sinal:total/2,resto:total/2};
+}
+function sheet(){
+  const c=calc(),ent=S.tipo==='Entrega';
+  const rows=S.doces==='1'?`<div class="box"><h4>🍬 DOCES</h4><table><tr><th>Tipo de doce</th><th>Qtd</th><th>Valor</th></tr>${S.rows.filter(r=>r.t||r.q||r.v).map(r=>`<tr><td>${esc(r.t)}</td><td>${esc(r.q)}</td><td>${r.v?brl(r.v):''}</td></tr>`).join('')}</table><div class="tot" style="margin-top:6px"><span>TOTAL DOS DOCES:</span><span>${brl(c.dt)}</span></div></div>`:'';
+  $('sheet').innerHTML=`<div class="in">
+<div class="hd"><div class="logo"><b>🧁</b><span>Delícias<br>Da Nel</span></div><div class="ban">PEDIDOS</div></div>
+<div class="ln"><b>🎂 Bolo:</b><i>${esc(S.bolo)}</i></div>
+<div class="ln"><b>🥄 Recheio:</b><i>${esc(S.recheio)}</i></div>
+<div class="ln"><b>💗 Topo:</b><i>${esc(S.topo)}</i></div>
+<div class="sep"></div>
+<div class="ln"><b>📅 Data:</b><i>${fd(S.data)}</i></div>
+<div class="ln"><b>🕐 Horário:</b><i>${esc(S.hora)}</i></div>
+<div class="ln"><b>🛵 Entrega: ${ent?'☑':'☐'}</b><span style="flex:1"></span><b>🏪 Retirada no local: ${ent?'☐':'☑'}</b></div>
+<div class="ln"><b>🏷️ Valor do pedido:</b><i>${S.valor?brl(S.valor):''}</i></div>
+${rows}
+<div class="box" style="font-size:13px"><div class="tot"><span>Total do pedido</span><span>${brl(c.total)}</span></div><div class="tot k"><span>Sinal (50%) – Pix</span><span>${brl(c.sinal)}</span></div><div class="tot"><span>Restante</span><span>${brl(c.resto)}</span></div></div>
+<div class="cur">Por gentileza, confira atentamente todos os itens do seu pedido.</div>
+<div class="box pix"><div class="cur" style="text-align:left;margin:0 0 4px">Forma de pagamento:</div>📱 Pix<br><b>53841239153</b><br>👤 Nelci Gonçalves Luz<br>🏦 Nubank</div>
+<div class="box sm">💗 Para a confirmação do pedido, é necessário o pagamento de <em>50% do valor total, via Pix</em>, com envio do comprovante. O restante do valor deverá ser pago no momento da entrega ou retirada.</div>
+<div class="box sm"><div class="cur" style="margin:0 0 4px">Política de cancelamento:</div>Em caso de desistência, pedimos que comunique com <em>24 horas de antecedência.</em> Caso não haja aviso dentro desse prazo, o valor de <em>50%</em> pago no momento do pedido não será devolvido, ficando disponível como crédito para um próximo pedido.</div>
+<div class="ob">Obrigada.</div></div>`;
+  $('sd').textContent=brl(c.dt);$('st').textContent=brl(c.total);$('ss').textContent=brl(c.sinal);$('sr').textContent=brl(c.resto);
+  $('dbox').classList.toggle('hid',S.doces!=='1');
+}
+function rowsUI(){
+  $('rows').innerHTML=S.rows.map((r,i)=>`<div class="sw"><input data-i="${i}" data-k="t" placeholder="Doce" value="${esc(r.t)}"><input data-i="${i}" data-k="q" placeholder="Qtd" inputmode="numeric" value="${esc(r.q)}"><input data-i="${i}" data-k="v" placeholder="R$" type="number" inputmode="decimal" step="0.01" value="${esc(r.v)}"><button data-x="${i}" type="button" aria-label="Remover">✕</button></div>`).join('');
+}
+function fill(){F.forEach(k=>$(k).value=S[k]);rowsUI();sheet()}
+
+F.forEach(k=>{$(k).addEventListener('input',()=>{S[k]=$(k).value;sheet()});$(k).addEventListener('change',()=>{S[k]=$(k).value;sheet()})});
+$('rows').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;S.rows[i][e.target.dataset.k]=e.target.value;sheet()});
+$('rows').addEventListener('click',e=>{const x=e.target.dataset.x;if(x==null)return;S.rows.splice(+x,1);if(!S.rows.length)S.rows.push({t:'',q:'',v:''});rowsUI();sheet()});
+$('addr').onclick=()=>{S.rows.push({t:'',q:'',v:''});rowsUI();sheet()};
+$('clr').onclick=()=>{S=blank();cur=null;fill();window.scrollTo(0,0)};
+
+function text(){
+  const c=calc();
+  let t=`*Delícias da Nel – Pedido* 🧁\n\n🎂 Bolo: ${S.bolo}\n🥄 Recheio: ${S.recheio}\n💗 Topo: ${S.topo}\n📅 Data: ${fd(S.data)}\n🕐 Horário: ${S.hora}\n📍 ${S.tipo}\n`;
+  if(S.doces==='1'){t+='\n🍬 Doces:\n'+S.rows.filter(r=>r.t).map(r=>`• ${r.q?r.q+'x ':''}${r.t}${r.v?' – '+brl(r.v):''}`).join('\n')+'\n'}
+  t+=`\n💰 Total: ${brl(c.total)}\nSinal (50%) via Pix: ${brl(c.sinal)}\nRestante na ${S.tipo==='Entrega'?'entrega':'retirada'}: ${brl(c.resto)}\n\nPix: 53841239153 (Nelci Gonçalves Luz – Nubank)\nPor gentileza, confira todos os itens. Obrigada! 💗`;
+  return t;
+}
+$('copy').onclick=async()=>{
+  const t=text();
+  try{await navigator.clipboard.writeText(t);toast('Texto copiado!')}
+  catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Texto copiado!')}catch(_){toast('Não consegui copiar')}a.remove()}
+};
+
+$('gen').onclick=async()=>{
+  if(typeof html2canvas==='undefined'){toast('Biblioteca não carregou. Verifique a internet.');return}
+  toast('Gerando…');
+  try{
+    if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+    const cv=await html2canvas($('sheet'),{scale:3,backgroundColor:'#fcc9dc',useCORS:true});
+    $('mi').src=cv.toDataURL('image/png');
+    blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    $('md').classList.add('on');$('toast').style.display='none';
+  }catch(e){toast('Erro ao gerar a imagem')}
+};
+$('shr').onclick=async()=>{
+  try{
+    const f=new File([blob],'pedido-delicias-da-nel.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
+    toast('Segure a imagem e escolha Salvar');
+  }catch(e){toast('Segure a imagem e escolha Salvar')}
+};
+$('cls').onclick=()=>$('md').classList.remove('on');
+
+$('save').onclick=()=>{
+  if(!S.bolo&&!S.cliente&&!S.data){toast('Preencha ao menos bolo, cliente ou data');return}
+  const a=load();const o=JSON.parse(JSON.stringify(S));
+  if(cur){const i=a.findIndex(x=>x.id===cur);if(i>-1)a[i]={id:cur,s:o};else a.push({id:cur,s:o})}
+  else{cur=Date.now();a.push({id:cur,s:o})}
+  toast(store(a)?'Salvo na agenda!':'Não foi possível salvar neste navegador');
+};
+
+function hist(){
+  const a=load().sort((x,y)=>((x.s.data||'9999')+(x.s.hora||'')).localeCompare((y.s.data||'9999')+(y.s.hora||'')));
+  const today=new Date().toISOString().slice(0,10);
+  $('hist').innerHTML=a.length?a.map(x=>{const s=x.s,d=(s.data||'').split('-');
+    S2=s;const tot=(+s.valor||0)+(s.doces==='1'?s.rows.reduce((p,r)=>p+(+r.v||0),0):0);
+    return`<div class="hi" style="${s.data&&s.data<today?'opacity:.55':''}"><div class="d">${d.length===3?d[2]+'/'+d[1]:'--'}<br><small>${esc(s.hora)}</small></div><div class="t"><b>${esc(s.cliente||s.bolo||'Pedido')}</b><small>${esc(s.bolo)} · ${esc(s.tipo)} · ${brl(tot)}</small></div><button data-o="${x.id}">Abrir</button><button data-d="${x.id}">🗑</button></div>`}).join(''):'<p style="text-align:center;color:var(--mut)">Nenhum pedido salvo ainda.</p>';
+}
+let S2;
+$('hist').addEventListener('click',e=>{
+  const o=e.target.dataset.o,d=e.target.dataset.d,a=load();
+  if(o){const x=a.find(z=>String(z.id)===o);if(x){S=Object.assign(blank(),JSON.parse(JSON.stringify(x.s)));cur=x.id;fill();tab(1)}}
+  if(d){if(e.target.dataset.c){store(a.filter(z=>String(z.id)!==d));if(String(cur)===d)cur=null;hist()}else{e.target.dataset.c=1;e.target.textContent='Confirmar?'}}
+});
+function tab(n){$('v1').classList.toggle('hid',n!==1);$('v2').classList.toggle('hid',n!==2);$('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);if(n===2)hist();window.scrollTo(0,0)}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+fill();
+</script>
+<script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script></body>
+</html>
