@@ -140,7 +140,7 @@ function sheet(){
 ${rows}
 <div class="box" style="font-size:13px"><div class="tot"><span>Total do pedido</span><span>${brl(c.total)}</span></div><div class="tot k"><span>Sinal (50%) – Pix</span><span>${brl(c.sinal)}</span></div><div class="tot"><span>Restante</span><span>${brl(c.resto)}</span></div></div>
 <div class="cur">Por gentileza, confira atentamente todos os itens do seu pedido.</div>
-<div class="box pix"><div class="cur" style="text-align:left;margin:0 0 4px">Forma de pagamento:</div>📱 Pix<br><b>61982693155</b><br>👤 Nelci Gonçalves Luz<br>🏦 Nubank</div>
+<div class="box pix"><div class="cur" style="text-align:left;margin:0 0 4px">Forma de pagamento:</div>📱 Pix<br><b>53841239153</b><br>👤 Nelci Gonçalves Luz<br>🏦 Nubank</div>
 <div class="box sm">💗 Para a confirmação do pedido, é necessário o pagamento de <em>50% do valor total, via Pix</em>, com envio do comprovante. O restante do valor deverá ser pago no momento da entrega ou retirada.</div>
 <div class="box sm"><div class="cur" style="margin:0 0 4px">Política de cancelamento:</div>Em caso de desistência, pedimos que comunique com <em>24 horas de antecedência.</em> Caso não haja aviso dentro desse prazo, o valor de <em>50%</em> pago no momento do pedido não será devolvido, ficando disponível como crédito para um próximo pedido.</div>
 <div class="ob">Obrigada.</div></div>`;
@@ -162,7 +162,7 @@ function text(){
   const c=calc();
   let t=`*Delícias da Nel – Pedido* 🧁\n\n🎂 Bolo: ${S.bolo}\n🥄 Recheio: ${S.recheio}\n💗 Topo: ${S.topo}\n📅 Data: ${fd(S.data)}\n🕐 Horário: ${S.hora}\n📍 ${S.tipo}\n`;
   if(S.doces==='1'){t+='\n🍬 Doces:\n'+S.rows.filter(r=>r.t).map(r=>`• ${r.q?r.q+'x ':''}${r.t}${r.v?' – '+brl(r.v):''}`).join('\n')+'\n'}
-  t+=`\n💰 Total: ${brl(c.total)}\nSinal (50%) via Pix: ${brl(c.sinal)}\nRestante na ${S.tipo==='Entrega'?'entrega':'retirada'}: ${brl(c.resto)}\n\nPix: 61982693155 (Nelci Gonçalves Luz – Nubank)\nPor gentileza, confira todos os itens. Obrigada! 💗`;
+  t+=`\n💰 Total: ${brl(c.total)}\nSinal (50%) via Pix: ${brl(c.sinal)}\nRestante na ${S.tipo==='Entrega'?'entrega':'retirada'}: ${brl(c.resto)}\n\nPix: 53841239153 (Nelci Gonçalves Luz – Nubank)\nPor gentileza, confira todos os itens. Obrigada! 💗`;
   return t;
 }
 $('copy').onclick=async()=>{
